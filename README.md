@@ -57,6 +57,26 @@ releases` configuration in the `mix.exs` (replace `:simple_app`):
 end
 ```
 
+### Igniter
+
+If your project uses [Igniter](https://hexdocs.pm/igniter), you can add
+Shoehorn with:
+
+```sh
+mix igniter.install shoehorn
+```
+
+This adds the dependency and, when `:nerves_runtime` and/or `:nerves_pack` are
+dependencies of your project, configures them in Shoehorn's `:init` list (see
+below) in `config/target.exs`, or in `config/config.exs` if the project doesn't
+have a `config/target.exs`. The release steps shown above are not added.
+Nothing is configured in Nerves 2 projects since they don't use Shoehorn.
+
+Options:
+
+* `--shoehorn-init` - additional OTP applications to add to the `:init` list.
+  For example, `--shoehorn-init my_early_app,my_other_app`.
+
 Create a release:
 
 ```sh
